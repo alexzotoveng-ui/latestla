@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-G9FGM8502F"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-G9FGM8502F');
+    </script>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patreon Rewards | Lada Lyumos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark-normal: rgba(10, 10, 10, 0.88);
+            --bg-dark-premium: rgba(10, 10, 10, 0.85);
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --bg-dark-normal: rgba(10, 10, 10, 0.45);
+                --bg-dark-premium: rgba(10, 10, 10, 0.45);
+            }
+        }
+
+        body { 
+            margin: 0; 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: #050505; 
+            display: flex; 
+            justify-content: center; 
+            min-height: 100vh; 
+            color: #ffffff; 
+            animation: fadeInPage 1.2s ease-out; 
+            -webkit-tap-highlight-color: transparent; 
+            overflow-x: hidden; 
+            /* Добавлено для плавного скролла */
+            scroll-behavior: smooth;
+        }
+
+        .bg-animated {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background-color: #050505; 
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .blob {
+            position: absolute;
+            filter: blur(25px); 
+            will-change: transform, border-radius;
+        }
+
+        .blob-red-1 {
+            top: -10%; left: -10%;
+            width: 40vw; height: 40vw;
+            min-width: 300px; min-height: 300px;
+            background: radial-gradient(circle at 30% 30%, #e60909 0%, #980606 50%, #520303 100%);
+            opacity: 0.85; 
+            animation: blob-morph 6s ease-in-out infinite, blob-move-1 12s ease-in-out infinite alternate;
+        }
+
+        .blob-yellow {
+            top: 30%; right: -5%;
+            width: 30vw; height: 30vw;
+            min-width: 250px; min-height: 250px;
+            background: radial-gradient(circle at 70% 30%, #fdf276 0%, #fce921 60%, #b3a510 100%);
+            opacity: 0.65; 
+            animation: blob-morph 8s ease-in-out infinite reverse, blob-move-2 15s ease-in-out infinite alternate;
+        }
+
+        .blob-red-2 {
+            bottom: -10%; left: 5%;
+            width: 45vw; height: 45vw;
+            min-width: 350px; min-height: 350px;
+            background: radial-gradient(circle at 60% 70%, #e60909 0%, #980606 50%, #520303 100%);
+            opacity: 0.85;
+            animation: blob-morph 10s ease-in-out infinite, blob-move-3 18s ease-in-out infinite alternate;
+        }
+
+        @keyframes blob-morph {
+            0%   { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+            25%  { border-radius: 70% 30% 40% 60% / 60% 70% 30% 40%; }
+            50%  { border-radius: 40% 60% 30% 70% / 40% 40% 60% 50%; }
+            75%  { border-radius: 60% 40% 60% 40% / 70% 30% 50% 60%; }
+            100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+        }
+
+        @keyframes blob-move-1 { 0% { transform: translate(0, 0) rotate(0deg) scale(1); } 100% { transform: translate(30vw, 20vh) rotate(180deg) scale(1.2); } }
+        @keyframes blob-move-2 { 0% { transform: translate(0, 0) rotate(0deg) scale(1); } 100% { transform: translate(-40vw, -10vh) rotate(-180deg) scale(1.4); } }
+        @keyframes blob-move-3 { 0% { transform: translate(0, 0) rotate(0deg) scale(1.1); } 100% { transform: translate(25vw, -30vh) rotate(90deg) scale(0.8); } }
+
+        .container { 
+            width: 100%; max-width: 600px; 
+            background: rgba(15, 15, 15, 0.5); 
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); 
+            border-left: 1px solid rgba(255,255,255,0.05); border-right: 1px solid rgba(255,255,255,0.05); 
+            box-shadow: 0 10px 40px rgba(0,0,0,0.8); 
+            position: relative; display: flex; flex-direction: column;
+        }
+
+        .banner { 
+            width: 100%; height: 240px; 
+            background-image: url('images/cover.jpg'); background-size: cover; background-position: center; background-color: #1a1a1a; 
+            mask-image: linear-gradient(to bottom, black 50%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, black 50%, transparent 100%); 
+        }
+
+        .profile { text-align: center; margin-top: -80px; padding-bottom: 10px; }
+
+        @keyframes floatAvatar { 0% { transform: translateY(0px); } 50% { transform: translateY(-8px); } 100% { transform: translateY(0px); } }
+
+        .avatar { 
+            display: inline-block; width: 110px; height: 110px; border-radius: 50%; 
+            background-color: #1a1a1a; border: 3px solid #e60909; box-shadow: 0 0 20px rgba(230, 9, 9, 0.4); 
+            object-fit: cover; animation: floatAvatar 4s ease-in-out infinite; 
+        }
+
+        .name { font-family: 'Outfit', sans-serif; color: #ffffff; margin: 15px 0 5px 0; font-size: 36px; font-weight: 800; letter-spacing: -0.5px; }
+        .bio { color: #b0b0b0; font-size: 15px; font-weight: 400; margin: 0 30px 15px 30px; line-height: 1.5; }
+
+        .gacha-container { display: flex; flex-direction: column; align-items: center; padding: 0 24px 50px 24px; }
+        .gacha-title { font-family: 'Outfit', sans-serif; font-size: 24px; font-weight: 800; color: #ff9b44; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px; text-shadow: 0 2px 10px rgba(255, 155, 68, 0.5); }
+
+        .input-group { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 350px; gap: 15px; margin-bottom: 30px; }
+        .promo-input { 
+            width: 100%; box-sizing: border-box; padding: 15px 20px; border-radius: 12px; 
+            border: 2px solid rgba(230, 9, 9, 0.5); background: rgba(0, 0, 0, 0.6); color: #ffffff; 
+            font-family: 'Outfit', sans-serif; font-size: 16px; text-align: center; outline: none; transition: all 0.3s ease; 
+        }
+        .promo-input:focus { border-color: #e60909; box-shadow: 0 0 15px rgba(230, 9, 9, 0.4); }
+        .promo-input::placeholder { color: #777; }
+
+        .spin-btn { 
+            width: 100%; padding: 15px 0; border-radius: 12px; 
+            background: linear-gradient(90deg, #e60909, #ff9b44); color: white; border: none; 
+            font-family: 'Outfit', sans-serif; font-size: 18px; font-weight: 800; text-transform: uppercase; 
+            letter-spacing: 1px; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease; 
+            box-shadow: 0 5px 15px rgba(230, 9, 9, 0.4); 
+        }
+        .spin-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(230, 9, 9, 0.6); }
+        .spin-btn:active { transform: translateY(1px); }
+        .spin-btn:disabled { background: #333; color: #777; cursor: not-allowed; box-shadow: none; transform: none; }
+
+        .message-box { min-height: 24px; font-size: 15px; font-weight: 600; text-align: center; margin-bottom: 20px; transition: color 0.3s; }
+
+        .wheel-wrapper { position: relative; width: 300px; height: 300px; margin: 0 auto; }
+        .wheel-pointer { 
+            position: absolute; top: -15px; left: 50%; transform: translateX(-50%); 
+            width: 0; height: 0; border-left: 15px solid transparent; border-right: 15px solid transparent; 
+            border-top: 35px solid #ffffff; z-index: 10; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.8)); 
+        }
+
+        canvas#wheel { 
+            width: 100%; height: 100%; border-radius: 50%; 
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.9), inset 0 0 20px rgba(0,0,0,0.8); 
+            border: 4px solid #1a1a1a; 
+            transform: rotate(0deg); 
+        }
+
+        /* НОВЫЙ ДИЗАЙН И АНИМАЦИИ ДЛЯ БЛОКА РЕЗУЛЬТАТОВ */
+        .result-display { 
+            margin-top: 30px; 
+            padding: 30px 20px; 
+            background: rgba(230, 9, 9, 0.15); 
+            border: 2px solid rgba(255, 155, 68, 0.5); 
+            border-radius: 16px; 
+            text-align: center; 
+            width: 100%; 
+            box-sizing: border-box; 
+            display: none; 
+            /* Подготовка к анимации */
+            opacity: 0;
+            transform: scale(0.8) translateY(20px);
+        }
+
+        .result-display.show { 
+            display: block; 
+            animation: prizePop 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards, glowPulse 1.5s infinite alternate ease-in-out;
+        }
+
+        @keyframes prizePop {
+            0% { opacity: 0; transform: scale(0.8) translateY(40px); }
+            60% { opacity: 1; transform: scale(1.05) translateY(-5px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        @keyframes glowPulse {
+            0% { box-shadow: 0 0 15px rgba(230, 9, 9, 0.3); border-color: rgba(230, 9, 9, 0.5); }
+            100% { box-shadow: 0 0 30px rgba(255, 155, 68, 0.6); border-color: rgba(255, 155, 68, 0.8); }
+        }
+
+        .result-display h3 { margin: 0 0 15px 0; font-family: 'Outfit', sans-serif; color: #ff9b44; font-size: 24px; text-transform: uppercase; letter-spacing: 2px;}
+        .result-display .prize-title { margin: 0 0 12px 0; font-size: 22px; font-weight: 800; color: #ffffff; text-shadow: 0 2px 5px rgba(0,0,0,0.8); }
+        .result-display .prize-desc { margin: 0; font-size: 15px; font-weight: 500; color: #e0e0e0; line-height: 1.5; }
+
+        @keyframes fadeInPage { 0% { opacity: 0; transform: translateY(30px); filter: blur(10px); } 100% { opacity: 1; transform: translateY(0); filter: blur(0); } }
+
+        @media (max-width: 450px) {
+            .wheel-wrapper { width: 260px; height: 260px; }
+            .gacha-title { font-size: 20px; }
+            .promo-input { font-size: 14px; }
+            .spin-btn { font-size: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-animated">
+        <div class="blob blob-red-1"></div>
+        <div class="blob blob-yellow"></div>
+        <div class="blob blob-red-2"></div>
+    </div>
+
+    <div class="container">
+        <div class="banner"></div>
+
+        <div class="profile">
+            <img src="images/avatar.gif" alt="Avatar" class="avatar" onerror="this.src='https://via.placeholder.com/110/1a1a1a/e60909?text=L';">
+            <h1 class="name"> Lada Lyumos</h1>
+            <p class="bio">Patreon Monthly Rewards System</p>
+        </div>
+
+        <div class="gacha-container">
+            <div class="gacha-title">Wheel of Fortune</div>
+            
+            <div class="input-group">
+                <input type="text" id="promoCode" class="promo-input" placeholder="Enter your unique code..." autocomplete="off">
+                <div id="messageBox" class="message-box" style="color: #777;">Enter code '111' to test the wheel</div>
+                <button id="spinBtn" class="spin-btn">Spin to Win</button>
+            </div>
+
+            <div class="wheel-wrapper">
+                <div class="wheel-pointer"></div>
+                <canvas id="wheel" width="400" height="400"></canvas>
+            </div>
+
+            <div id="resultDisplay" class="result-display">
+                <h3>🎉 You Won! 🎉</h3>
+                <p id="resultTitle" class="prize-title">Prize Name</p>
+                <p id="resultDesc" class="prize-desc">Prize Description</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        let audioCtx;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playTick() {
+            if (audioCtx) {
+                const osc = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                
+                osc.type = 'sine';
+                const baseFreq = 1200 + (Math.random() * 200 - 100);
+                osc.frequency.setValueAtTime(baseFreq, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + 0.03);
+                
+                gainNode.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.03);
+                
+                osc.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.03);
+            }
+
+            if (navigator.vibrate) {
+                navigator.vibrate(5);
+            }
+        }
+
+        const canvas = document.getElementById('wheel');
+        const ctx = canvas.getContext('2d');
+        
+        const prizes = [
+            { label: "Archival Set", title: "Archival Photoset", desc: "One of full uncensored photoset from my past Patreon months that you might have missed. A classic piece of Lada Lyumos history!" },
+            { label: "Wallpapers", title: "Wallpaper Pack", desc: "A premium pack of high-resolution, perfectly cropped aesthetic wallpapers for your phone and PC." },
+            { label: "10% Discount", title: "10% Store Discount", desc: "Enjoy a 10% discount promo code for any purchase in my personal store next month. Treat yourself to more content!" },
+            { label: "Excl. Selfie", title: "Exclusive Selfie", desc: "A cute, funny, or spicy selfie taken right from the set. Strictly for your eyes, never posted on social media!" },
+            { label: "Fansign", title: "Personal Fansign", desc: "A personalized photo just for you, featuring your name written on a cute card (or somewhere else!) in one of my current cosplay looks." },
+            { label: "Kitchen Access", title: "Access to the 'Kitchen'", desc: "Exclusive backstage pass! Watch the messy, raw process of crafting costumes and makeup." },
+            { label: "Extra Frame", title: "Extra Frame", desc: "One unreleased, high-quality bonus photo added to every single photoset you receive next month." },
+            { label: "Micro Set", title: "Micro-Casual Set", desc: "A small, intimate set of casual photos shot just for you. Cozy, natural, and completely exclusive." }
+        ];
+
+        const colors = [
+            '#e60909', '#151515', '#e60909', '#151515', 
+            '#e60909', '#151515', '#e60909', '#151515'
+        ];
+
+        const numSlices = prizes.length;
+        const sliceAngle = (2 * Math.PI) / numSlices;
+        const degreePerSlice = 360 / numSlices;
+        let currentRotation = 0; 
+        let isSpinning = false;
+
+        function drawWheel() {
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const radius = canvas.width / 2;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = 0; i < numSlices; i++) {
+                const startAngle = i * sliceAngle;
+                const endAngle = startAngle + sliceAngle;
+
+                ctx.beginPath();
+                ctx.moveTo(centerX, centerY);
+                ctx.arc(centerX, centerY, radius, startAngle, endAngle);
+                ctx.fillStyle = colors[i];
+                ctx.fill();
+
+                ctx.lineWidth = 1;
+                ctx.strokeStyle = "rgba(0,0,0,0.5)";
+                ctx.stroke();
+
+                ctx.save();
+                ctx.translate(centerX, centerY);
+                ctx.rotate(startAngle + sliceAngle / 2);
+                ctx.textAlign = "right";
+                ctx.fillStyle = "#ffffff";
+                ctx.font = "bold 20px Outfit, sans-serif";
+                
+                ctx.shadowColor = "rgba(0,0,0,0.9)";
+                ctx.shadowBlur = 5;
+                ctx.shadowOffsetX = 2;
+                ctx.shadowOffsetY = 2;
+                
+                ctx.fillText(prizes[i].label, radius - 30, 6);
+                ctx.restore();
+            }
+        }
+
+        drawWheel();
+
+        const spinBtn = document.getElementById('spinBtn');
+        const codeInput = document.getElementById('promoCode');
+        const messageBox = document.getElementById('messageBox');
+        const resultDisplay = document.getElementById('resultDisplay');
+        const resultTitle = document.getElementById('resultTitle');
+        const resultDesc = document.getElementById('resultDesc');
+
+        function easeOutQuart(x) {
+            return 1 - Math.pow(1 - x, 4);
+        }
+
+        spinBtn.addEventListener('click', () => {
+            if (isSpinning) return;
+            initAudio();
+
+            const code = codeInput.value.trim();
+
+            if (code === '111') {
+                startSpin();
+            } else if (code === '') {
+                showMessage("Please enter a code first.", "#ff9b44");
+            } else {
+                showMessage("Invalid code. Please check and try again.", "#e60909");
+            }
+        });
+
+        function showMessage(text, color) {
+            messageBox.textContent = text;
+            messageBox.style.color = color;
+        }
+
+        function startSpin() {
+            isSpinning = true;
+            spinBtn.disabled = true;
+            codeInput.disabled = true;
+            
+            // Сбрасываем классы для повторной анимации, если крутят еще раз
+            resultDisplay.classList.remove('show');
+            // Маленький хак для перезапуска CSS-анимации
+            void resultDisplay.offsetWidth; 
+            
+            showMessage("Good luck!...", "#ffffff");
+
+            const winningIndex = Math.floor(Math.random() * numSlices);
+            const sliceCenterAngle = winningIndex * degreePerSlice + (degreePerSlice / 2);
+            const randomOffset = (Math.random() * 30) - 15;
+            const targetAngle = sliceCenterAngle + randomOffset;
+            
+            const requiredRotation = (270 - targetAngle + 360) % 360;
+            const extraSpins = 360 * 5;
+            const currentMod = currentRotation % 360;
+            
+            const targetRotation = currentRotation - currentMod + requiredRotation + extraSpins;
+
+            const startRotation = currentRotation;
+            const spinDuration = 5500; 
+            const startTime = performance.now();
+            
+            let lastSectorIndex = Math.floor(currentRotation / degreePerSlice);
+
+            function animate(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / spinDuration, 1);
+                
+                const easedProgress = easeOutQuart(progress);
+                currentRotation = startRotation + (targetRotation - startRotation) * easedProgress;
+                
+                canvas.style.transform = `rotate(${currentRotation}deg)`;
+
+                const currentSectorIndex = Math.floor(currentRotation / degreePerSlice);
+                if (currentSectorIndex > lastSectorIndex) {
+                    playTick();
+                    lastSectorIndex = currentSectorIndex;
+                }
+
+                if (progress < 1) {
+                    requestAnimationFrame(animate);
+                } else {
+                    finishSpin(winningIndex);
+                }
+            }
+            
+            requestAnimationFrame(animate);
+        }
+
+        function finishSpin(winningIndex) {
+            isSpinning = false;
+            spinBtn.disabled = false;
+            codeInput.disabled = false;
+            codeInput.value = '';
+            
+            showMessage("Code successfully used!", "#4CAF50");
+            
+            resultTitle.textContent = prizes[winningIndex].title;
+            resultDesc.textContent = prizes[winningIndex].desc;
+            
+            // Показываем блок с новой анимацией
+            resultDisplay.classList.add('show');
+            
+            // Автоматически плавно скроллим к результату спустя мгновение, чтобы анимация успела начаться
+            setTimeout(() => {
+                resultDisplay.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 100);
+        }
+    </script>
+</body>
+</html>
